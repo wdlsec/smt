@@ -46,7 +46,7 @@ How long a sign-in lasts, how many devices each person may have, who may sign in
 - **Keeps the bars one colour.** In a browser tab the status bar and Safari's bars are a fixed `#003380` in both themes (`theme-color`, the page background and the manifest), and the wrapper passes the safe-area inset into the iframe, where it cannot be measured. The app pads its navbar with it, and lifts its form buttons and bulk-action bar by `min(inset, 34px)`. Some iOS 26 home-screen installs give the page one status bar less than the screen (WebKit bug 301994); the wrapper measures the shortfall, makes the page that much taller and places the iframe in the page instead, so the app runs to the bottom edge. Behind it, the home-screen page is the app's own background (`#f7fafc` light, `#0F141A` dark). The loading screen stays navy.
 - **Shows a loading screen.** A walking student and "Loading tracker..." show while the iframe stays invisible, until the app reports it has painted (`APP_PAINTED`). After 12 seconds a notice and a Reload button appear; after 25 seconds the wrapper retries once by itself.
 - **Checks the app on return.** Coming back to the tab or home-screen app, the wrapper asks the app to answer (`WRAPPER_HEALTH` / `APP_ALIVE`) within 3 seconds, and reloads it behind the loading screen if it does not.
-- **Keeps the address bar in step** with the page and tab the user is on (`UPDATE_URL`), so links can be shared. Sign-in parameters and old ones (`access`, `bypass`, `teacher` …) are stripped from the address bar and never passed on.
+- **Keeps the address bar in step** with the page and tab the user is on (`UPDATE_URL`), so links can be shared. Sign-in parameters and old ones (`access`, `bypass`, `teacher`, `location` …) are stripped from the address bar and never passed on.
 
 No device details (browser, OS, phone model) are read or sent. The "Update Needed" page reads the user agent only to choose its wording, and sends nothing.
 
@@ -56,10 +56,10 @@ No device details (browser, OS, phone model) are read or sent. The "Update Neede
 |---|---|
 | `https://wdlsec.github.io/smt/` | The dashboard |
 | `https://wdlsec.github.io/smt/?page=form` | An empty Submit Form |
-| `https://wdlsec.github.io/smt/?page=form&reason=...&location=...` | The form with Reason and Location pre-filled |
+| `https://wdlsec.github.io/smt/?page=form&reason=...` | The form with Reason pre-filled |
 | `https://wdlsec.github.io/smt/?update-test=1` | The "Update Needed" page, on any browser, for checking it |
 
-Reported By always starts as the signed-in person's name, so it is no longer pre-filled from the link (`teacher=` is ignored).
+Teacher-in-Charge always starts as the signed-in person's name, so it is not pre-filled from the link. The old `teacher=` and `location=` prefills are stripped and ignored.
 
 ## Installing on a phone
 
