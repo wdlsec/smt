@@ -426,15 +426,15 @@
      *   smt-signin  a code request in progress: {req, email, query, at, back}, dropped after PENDING_MS.
      *               at is when the code was asked for (this browser's clock); back is set while the
      *               person has gone Back to the email screen, which the frame then reopens on.
-     * The page's own parameters (page, tab, reason, location) are kept in the pending request too,
+     * The page's own parameters (page, tab, reason) are kept in the pending request too,
      * because relaunching the home-screen app opens the manifest's start address without them.
      */
     const TOKEN_KEY = "smt-token";
     const DEVICE_KEY = "smt-device";
     const PENDING_KEY = "smt-signin";
     const PENDING_MS = 10 * 60000;
-    /** Never shown in the address bar or passed on from it; teacher= is the old prefill, ignored now. */
-    const HIDDEN_PARAMS = ["embed", "access", "bypass", "r", "debug", "token", "dev", "req", "email", "sent", "back", "teacher"];
+    /** Never shown in the address bar or passed on from it; teacher= and location= are old prefills, ignored now. */
+    const HIDDEN_PARAMS = ["embed", "access", "bypass", "r", "debug", "token", "dev", "req", "email", "sent", "back", "teacher", "location"];
 
     /** Shapes the server issues (Backend.gs TOKEN_PATTERN, DEVICE_ID_PATTERN, REQUEST_ID_PATTERN). */
     const TOKEN_SHAPE = /^[0-9a-z]{1,11}\.[0-9a-f]{16}\.[0-9a-f]{24}\.[A-Za-z0-9_-]{4,200}\.[A-Za-z0-9_-]{43}$/;
@@ -480,7 +480,7 @@
     // The tab-only access token of the old admin-key sign-in; no longer used.
     try { sessionStorage.removeItem("smt-access"); } catch (e) {}
 
-    /** The address bar's own parameters (page, tab, prefills) with the hidden ones stripped, so an old ?bypass= or ?teacher= neither shows nor does anything. */
+    /** The address bar's own parameters (page, tab, prefills) with the hidden ones stripped, so an old ?bypass=, ?teacher= or ?location= neither shows nor does anything. */
     function visibleParams() {
       const params = new URLSearchParams(window.location.search);
       let changed = false;
